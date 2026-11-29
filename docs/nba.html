@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
 <title>NBA Prop Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- board 2026-11-29 b -->
+<!-- board 2026-11-29 e -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -168,7 +168,7 @@ table.spl2 tr.blow td { background: var(--warn-bg); } table.spl2 em { font-style
 <div class="wrap">
   <header><h1>NBA <span>Prop Board</span></h1><div class="stamp" id="stamp"></div></header>
   <div class="banner" id="banner"></div>
-  <div class="tabs" id="tabs" role="tablist"><button data-t="ask" aria-selected="false">Ask about a prop</button><button data-t="gsh" aria-selected="false">Game sheet</button><button data-t="spl" aria-selected="false">Halves &amp; quarters</button><button data-t="teams" aria-selected="false">Team stats</button><button data-t="scr" aria-selected="false">Scoring overall</button><button data-t="match" aria-selected="false">Position matchups</button><button data-t="pst" aria-selected="false">Player stats</button><button data-t="thr" aria-selected="false">Threes</button><button data-t="today" aria-selected="true">Today's picks</button><button data-t="sct" aria-selected="false">Scoring types</button><button data-t="sz" aria-selected="false">Shot zones</button><button data-t="res" aria-selected="false">Results</button><button data-t="gt" aria-selected="false">Spreads &amp; totals</button><button data-t="top" aria-selected="false">All picks</button><button data-t="inj" aria-selected="false">Injuries</button></div>
+  <div class="tabs" id="tabs" role="tablist"><button data-t="ask" aria-selected="false">Ask about a prop</button><button data-t="gsh" aria-selected="false">Game sheet</button><button data-t="spl" aria-selected="false">Halves &amp; quarters</button><button data-t="teams" aria-selected="false">Team stats</button><button data-t="scr" aria-selected="false">Scoring overall</button><button data-t="match" aria-selected="false">Position matchups</button><button data-t="pst" aria-selected="false">Player Advanced Stats</button><button data-t="thr" aria-selected="false">Threes</button><button data-t="today" aria-selected="true">Top Picks</button><button data-t="sct" aria-selected="false">Scoring types</button><button data-t="sz" aria-selected="false">Shot zones</button><button data-t="res" aria-selected="false">Results</button><button data-t="top" aria-selected="false">All picks</button><button data-t="inj" aria-selected="false">Injuries</button></div>
   <div id="tab-today"></div>
   <div id="tab-ask" hidden></div>
   <div id="tab-gsh" hidden></div>
@@ -193,7 +193,6 @@ table.spl2 tr.blow td { background: var(--warn-bg); } table.spl2 em { font-style
   <div id="tab-scr" hidden></div>
   <div id="tab-pst" hidden></div>
   <div id="tab-res" hidden></div>
-  <div id="tab-gt" hidden></div>
   <div id="tab-sz" hidden></div>
   <div id="tab-thr" hidden></div>
   <div id="tab-inj" hidden></div>
@@ -327,7 +326,7 @@ function todayExtra(r) {
 function renderToday() {
   const T = DATA.today || { picks: [], conditional: [], passed: [] };
   const cond = (T.conditional || []).map((r, i) => card(r, T.picks.length + i, todayExtra(r))).join("") + (T.conditional_text || []).map(c => `<div class="card"><div class="why"><h4>Conditional: ${esc(c.player)} ${esc(c.market)} ${esc(c.side)}</h4><p style="margin:0 0 6px;font-size:13px">${esc(c.why)}</p><p style="margin:0;font-size:13px"><b>Before you bet:</b> ${esc(c.check)}</p></div></div>`).join("");
-  if (!T.picks.length && DATA._gone) { $("tab-today").innerHTML = `<div class="note"><b>The last slate's games are over.</b> Today's picks appear after the morning build (7 AM ET); the Game sheet shows any games still to play.</div>`; return; }
+  if (!T.picks.length && DATA._gone) { $("tab-today").innerHTML = `<div class="note"><b>The last slate's games are over.</b> Top Picks appear after the morning build (7 AM ET); the Game sheet shows any games still to play.</div>`; return; }
   $("tab-today").innerHTML = `<div class="note"><b>${T.picks.length} picks for today</b> (${esc(T.generated)}), ranked from most to least confident (a top 10 every day; you choose a few from these), mostly one per game, own status clear, priced at +110 to -135 or better with points at -115 or better. Chosen from the evidence on the All picks tab. These are not guaranteed. Recheck status near tip; the pick log is data/ledger/top_picks.csv.</div>
   ${T.picks.map((r, i) => card(r, i, todayExtra(r))).join("")}
   ${cond ? `<div class="gamehead">Conditional<small>do not bet until the status is confirmed</small></div>${cond}` : ""}
@@ -1232,7 +1231,7 @@ function drawAsk() {
 
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-  ["today", "ask", "gsh", "spl", "thr", "res", "gt", "top", "props", "teams", "match", "sct", "scr", "pst", "sz", "inj"].forEach(k => $("tab-" + k).hidden = k !== b.dataset.t);
+  ["today", "ask", "gsh", "spl", "thr", "res", "top", "props", "teams", "match", "sct", "scr", "pst", "sz", "inj"].forEach(k => $("tab-" + k).hidden = k !== b.dataset.t);
   if (b.dataset.t === "ask" && !$("tab-ask").innerHTML) renderAsk();
   if (b.dataset.t === "scr" && !$("tab-scr").innerHTML) renderScr();
   if (b.dataset.t === "teams" && !$("tab-teams").innerHTML) renderTeams();
@@ -1242,7 +1241,6 @@ document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click
   if (b.dataset.t === "sct" && !$("tab-sct").innerHTML) renderSct();
   if (b.dataset.t === "pst" && !$("tab-pst").innerHTML) renderPst();
   if (b.dataset.t === "res" && !$("tab-res").innerHTML) renderRes();
-  if (b.dataset.t === "gt" && !$("tab-gt").innerHTML) renderGT();
   if (b.dataset.t === "inj" && !$("tab-inj").innerHTML) renderInj();
   if (b.dataset.t === "sz" && !$("tab-sz").innerHTML) renderSz();
   if (b.dataset.t === "gsh" && !$("tab-gsh").innerHTML) renderGsh();
