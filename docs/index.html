@@ -4,6 +4,7 @@
 <style>
 :root { --bg: #051317; --bar: rgba(6, 22, 27, .92); --line: rgba(94, 234, 212, .14); --line2: rgba(94, 234, 212, .32); --fg: #e3f2f0; --muted: #9bb7b8;
   --acc: #2dd4bf; --acc2: #5eead4; --ink: #032a27; --panel: #0a2228; --warn: #fbbf24; color-scheme: dark; }
+[hidden] { display: none !important; }   /* the GitHub copy has no artifact skeleton, which normally supplies this */
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter", "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; }
 .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px;
