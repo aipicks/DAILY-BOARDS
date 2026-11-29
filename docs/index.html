@@ -1,10 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Daily Boards</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daily Boards</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root { --bg: #051317; --bar: rgba(6, 22, 27, .92); --line: rgba(94, 234, 212, .14); --line2: rgba(94, 234, 212, .32); --fg: #e3f2f0; --muted: #9bb7b8;
-  --acc: #2dd4bf; --acc2: #5eead4; --ink: #032a27; color-scheme: dark; }
+  --acc: #2dd4bf; --acc2: #5eead4; --ink: #032a27; --panel: #0a2228; --warn: #fbbf24; color-scheme: dark; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter", "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; }
 .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-block: calc(10px + env(safe-area-inset-top, 0px)) 10px;
@@ -18,10 +17,28 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter
 .sports button:hover { color: var(--fg); border-color: var(--line2); }
 .sports button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--ink); }
 .sports svg { width: 16px; height: 16px; flex: none; }
-.note { margin-left: auto; color: var(--muted); font-size: 12px; }
-@media (max-width: 640px) { .note { display: none; } .brand { font-size: 17px; } .sports button { padding: 6px 12px; } }
+.note { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 10px; }
+.discl-btn { border: 1px solid var(--line2); background: transparent; color: var(--acc2); border-radius: 999px; padding: 5px 12px; font: 600 12px "Inter", sans-serif; cursor: pointer; }
+.discl-btn:hover { background: rgba(94, 234, 212, .08); }
+@media (max-width: 640px) { .note .txt { display: none; } .brand { font-size: 17px; } .sports button { padding: 6px 12px; } }
 .frames { flex: 1; position: relative; min-height: 0; }
 .frames iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.foot { padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bar); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.45; }
+.foot a, .foot button { color: var(--acc2); }
+.foot button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.gate { position: fixed; inset: 0; z-index: 50; background: rgba(2, 10, 12, .86); display: flex; align-items: center; justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.gate .box { color: var(--fg); background: var(--panel); border: 1px solid var(--line2); border-radius: 14px; max-width: 640px; width: 100%; max-height: 100%; overflow: auto; padding: 22px 22px 18px; }
+.gate h2 { font: 800 20px/1.2 "Outfit", "Segoe UI", sans-serif; margin: 0 0 4px; text-wrap: balance; }
+.gate .sub { color: var(--warn); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
+.gate ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 7px; font-size: 13px; line-height: 1.5; color: #cfe5e3; }
+.gate b { color: var(--fg); }
+.gate .help { background: rgba(251, 191, 36, .08); border: 1px solid rgba(251, 191, 36, .3); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+.gate .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.gate .ok { background: var(--acc); color: var(--ink); border: 0; border-radius: 999px; padding: 10px 18px; font: 700 14px "Inter", sans-serif; cursor: pointer; }
+.gate .no { background: transparent; color: var(--muted); border: 1px solid var(--line2); border-radius: 999px; padding: 10px 18px; font: 600 14px "Inter", sans-serif; cursor: pointer; }
+.gate .left { display: none; color: var(--warn); font-size: 13px; margin-top: 12px; }
 </style>
 </head><body>
 <div class="top">
@@ -31,9 +48,29 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter
     <button data-s="nfl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c2-6 14-6 16 0-2 6-14 6-16 0z"/><path d="M9 12h6M10.5 10.5v3M12 10.5v3M13.5 10.5v3"/></svg>NFL</button>
     <button data-s="nhl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="10" rx="8" ry="3.5"/><path d="M4 10v3.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V10"/></svg>NHL</button>
   </div>
-  <div class="note">Paper picks, 1 unit each. No guaranteed wins.</div>
+  <div class="note"><span class="txt">For entertainment only. Paper picks, 1 unit each. 19+.</span><button class="discl-btn" id="discl-open" type="button">Disclaimer</button></div>
 </div>
 <div class="frames" id="frames"></div>
+<div class="foot">Entertainment and information only, not betting or financial advice. No guaranteed results; you can lose money betting. 19+ (Ontario; legal age where you live). Not affiliated with any league, team or sportsbook. Gambling problem? ConnexOntario 1-866-531-2600 · US 1-800-GAMBLER. <button type="button" id="discl-open2">Full disclaimer</button></div>
+
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="box">
+    <h2 id="gate-h">Before you use Daily Boards</h2>
+    <p class="sub">Please read: entertainment and information only</p>
+    <ul>
+      <li><b>Not advice.</b> Everything here (picks, projections, grades, "edges", records) is for entertainment and general information only. It is not betting, financial, investment or professional advice, and it is not a recommendation to place any bet.</li>
+      <li><b>No guarantees.</b> Sports outcomes are uncertain. No pick is a "lock". You can lose some or all of the money you bet. Only bet what you can afford to lose, and never chase losses.</li>
+      <li><b>Paper results.</b> Records are tracked with simulated 1-unit stakes at the price logged before the game; no real money is wagered by us. Some records are back-tests: past games re-graded as if today's rules had been used, not picks that were posted at the time. Several categories have lost money over time, and past results do not predict future results.</li>
+      <li><b>Data can be wrong or late.</b> Odds, injuries, lineups and stats come from third-party sources and refresh only at set times. Always check the current price and player status with your sportsbook before betting.</li>
+      <li><b>Legal age and location.</b> You must be of legal gambling age where you live (19+ in Ontario and most of Canada, 21+ in most US states) and located where sports betting is legal. You are responsible for following the laws that apply to you.</li>
+      <li><b>No affiliation.</b> Daily Boards is an independent hobby project. It is not a sportsbook, does not take bets, has no paid or affiliate links, and is not affiliated with, endorsed by or sponsored by the NBA, NFL, NHL, any team, or any sportsbook. League and team names are used only to identify games.</li>
+      <li><b>Use at your own risk.</b> Provided "as is" without warranty. The authors are not liable for any loss or decision made using this site.</li>
+    </ul>
+    <div class="help"><b>Need help?</b> Gambling should stay fun. If it isn't: ConnexOntario 1-866-531-2600 (24/7, connexontario.ca) · Canada-wide: responsiblegambling.org · US: 1-800-GAMBLER (1-800-426-2537).</div>
+    <div class="acts"><button class="ok" id="gate-ok" type="button">I am of legal age and I understand</button><button class="no" id="gate-no" type="button">Leave</button></div>
+    <p class="left" id="gate-left">This site is only for adults of legal gambling age. You can close this tab.</p>
+  </div>
+</div>
 <script>
 (function () {
   const SPORTS = ["nba", "nfl", "nhl"], frames = document.getElementById("frames"), made = {};
@@ -49,9 +86,18 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter
   }
   document.querySelectorAll(".sports button").forEach(b => b.addEventListener("click", () => show(b.dataset.s)));
   show(cur);
+
+  // disclaimer: shown on first visit (and whenever the acknowledgement cannot be remembered); reopen from the header or footer
+  const gate = document.getElementById("gate"), KEY = "db_ack_v1";
+  let acked = false;
+  try { acked = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  const open = () => { document.getElementById("gate-left").style.display = "none"; gate.hidden = false; document.getElementById("gate-ok").focus(); };
+  if (!acked) open();
+  document.getElementById("gate-ok").addEventListener("click", () => { try { localStorage.setItem(KEY, "1"); } catch (e) {} gate.hidden = true; });
+  document.getElementById("gate-no").addEventListener("click", () => { document.getElementById("gate-left").style.display = "block"; });
+  document.getElementById("discl-open").addEventListener("click", open);
+  document.getElementById("discl-open2").addEventListener("click", open);
 })();
 </script>
-
-</body></html>
 
 </body></html>
