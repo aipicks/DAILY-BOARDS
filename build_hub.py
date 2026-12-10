@@ -15,10 +15,19 @@ SRC = {"nba": ROOT / "nba-props-research-main/workspace/board_build/nba_prop_boa
 HEAD = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
 
 
+def add_bg(s):
+    """Animated background (hub/bg_snippet.html) goes right after <body>. Rebuilt from the source board every time, so never doubled."""
+    import re
+    snip = (HUB / "bg_snippet.html").read_text(encoding="utf-8")
+    m = re.search(r"<body[^>]*>", s, re.I)
+    return s[:m.end()] + "\n" + snip + s[m.end():] if m else s
+
+
 def page(sport):
     s = SRC[sport].read_text(encoding="utf-8")
     if not s.lstrip().lower().startswith("<!doctype"):          # the NBA board is written for the artifact skeleton: give it its own
         s = HEAD + "<style>body{margin:0}</style></head><body>\n" + s + "\n</body></html>"
+    s = add_bg(s)
     (HUB / f"{sport}.html").write_text(s, encoding="utf-8")
     print(f"hub/{sport}.html <- {SRC[sport].relative_to(ROOT)} ({len(s) // 1024} KB)")
 

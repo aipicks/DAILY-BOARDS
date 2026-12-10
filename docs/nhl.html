@@ -145,7 +145,129 @@ h1 span{color:var(--accent)}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.meter div{transition:width .4s}}
 </style>
-<style>body{margin:0}</style></head><body><div class="wrap">
+<style>body{margin:0}</style></head><body>
+<!-- bg-anim:start (animated background: glow shapes, 10 outlined sports balls, cursor effects). Injected right after <body> by build_hub.py -->
+<style>
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;will-change:transform}
+.o1{width:460px;height:460px;background:#0f766e;left:-120px;top:-100px;animation:fl1 19s ease-in-out infinite}
+.o2{width:380px;height:380px;background:#115e59;right:-90px;top:25%;animation:fl2 23s ease-in-out infinite}
+.o3{width:320px;height:320px;background:#2dd4bf;opacity:.14;left:35%;bottom:-120px;animation:fl3 27s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(120px,160px) scale(1.15)}}
+@keyframes fl2{50%{transform:translate(-140px,-90px) scale(.9)}}
+@keyframes fl3{50%{transform:translate(-160px,-120px) scale(1.2)}}
+.chip-f{position:absolute;border:1px solid rgba(94,234,212,.32);border-radius:14px;opacity:.5;animation:bob 9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-24px) rotate(var(--r,6deg))}}
+#balls{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+/* page content sits above the background (no z-index, so sticky headers keep their own stacking) */
+body>:where(*:not(.orbs,#balls,#fx,script,style,link,title,meta)){position:relative}
+/* bare headings / empty-state text that sit directly over the balls get a small solid dark backing */
+body :where(header h1, main > section > h2, main > section > h3, .empty, footer, #tab-today:not(:has(.card,table,section))){background:rgba(5,19,23,.96);padding:4px 12px;border-radius:12px;width:fit-content;max-width:100%;box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="orbs" id="orbs" aria-hidden="true">
+  <div class="orb o1" data-p="18"></div><div class="orb o2" data-p="-26"></div><div class="orb o3" data-p="34"></div>
+  <div class="chip-f" data-p="-12" style="width:64px;height:64px;left:8%;top:62%;--r:-12deg;animation-delay:-2s"></div>
+  <div class="chip-f" data-p="22" style="width:38px;height:38px;right:12%;top:18%;--r:14deg;animation-delay:-5s;border-radius:50%"></div>
+  <div class="chip-f" data-p="-30" style="width:90px;height:50px;right:7%;bottom:14%;--r:-8deg;animation-delay:-7s"></div>
+</div>
+<canvas id="balls" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* parallax for orbs/chips */
+(function(){
+const fl=[...document.querySelectorAll('#orbs [data-p]')];
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  for(const o of fl){const p=+o.dataset.p;o.style.translate=`${x*p*3}px ${y*p*3}px`}},{passive:true});
+})();
+
+(function(){
+  const cv=document.getElementById('balls'),ctx=cv.getContext('2d'),fv=document.getElementById('fx'),fctx=fv.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){cv.remove();fv.remove();return}
+  let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);fv.width=W*dpr;fv.height=H*dpr;fctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  const types=['basketball','baseball','football','puck','soccer'];
+  const balls=[];
+  for(let i=0;i<10;i++){
+    const r=20+Math.random()*14,a=Math.random()*6.283,sp=.9+Math.random()*.7;
+    balls.push({t:types[i%5],r,x:r+Math.random()*(W-2*r),y:r+Math.random()*(H-2*r),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.283,vr:(Math.random()-.5)*.03,base:sp,sq:1});
+  }
+  const m={x:-999,y:-999,on:false},trail=[],rings=[];
+  addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;m.on=true;trail.push({x:m.x,y:m.y,a:1});if(trail.length>26)trail.shift()},{passive:true});
+  addEventListener('pointerleave',()=>{m.on=false;m.x=m.y=-999});
+  addEventListener('pointerdown',e=>{
+    rings.push({x:e.clientX,y:e.clientY,r:0,a:.7});
+    for(const b of balls){const dx=b.x-e.clientX,dy=b.y-e.clientY,d=Math.hypot(dx,dy)||1;if(d<260){const f=(1-d/260)*9;b.vx+=dx/d*f;b.vy+=dy/d*f}}
+  },{passive:true});
+
+  function drawBall(b){
+    const r=b.r;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='#5eead4';ctx.lineWidth=1.7;
+    const circ=()=>{ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke()};
+    if(b.t==='basketball'){
+      circ();ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.moveTo(0,-r);ctx.lineTo(0,r);ctx.stroke();
+      ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.clip();
+      ctx.beginPath();ctx.arc(-r*1.15,0,r*.95,-1.0,1.0);ctx.stroke();ctx.beginPath();ctx.arc(r*1.15,0,r*.95,Math.PI-1.0,Math.PI+1.0);ctx.stroke();ctx.restore();
+    }else if(b.t==='baseball'){
+      circ();
+      for(const sx of[-1,1]){ctx.beginPath();ctx.arc(sx*r*1.1,0,r*.85,sx<0?-.95:Math.PI-.95,sx<0?.95:Math.PI+.95);ctx.stroke();
+        for(let k=-3;k<=3;k++){const an=k*.27,px=sx*(r*1.1-Math.cos(an)*r*.85),py=Math.sin(an)*r*.85;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-sx*3.6,py+2.2*Math.sign(an||1));ctx.stroke()}}
+    }else if(b.t==='football'){
+      ctx.beginPath();ctx.ellipse(0,0,r*1.2,r*.72,0,0,7);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-r*.62,-r*.55);ctx.quadraticCurveTo(-r*.8,0,-r*.62,r*.55);ctx.moveTo(r*.62,-r*.55);ctx.quadraticCurveTo(r*.8,0,r*.62,r*.55);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-r*.38,0);ctx.lineTo(r*.38,0);ctx.stroke();
+      for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(k*r*.15,-r*.14);ctx.lineTo(k*r*.15,r*.14);ctx.stroke()}
+    }else if(b.t==='puck'){
+      const h=r*.34;ctx.beginPath();ctx.ellipse(0,0,r,r*.5,0,0,7);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(-r,h);ctx.ellipse(0,h,r,r*.5,0,Math.PI,0,true);ctx.lineTo(r,0);ctx.stroke();
+    }else{
+      circ();const pent=(cx,cy,rad,rot)=>{ctx.beginPath();for(let k=0;k<5;k++){const an=rot+k*1.2566;ctx[k?'lineTo':'moveTo'](cx+Math.cos(an)*rad,cy+Math.sin(an)*rad)}ctx.closePath();ctx.stroke()};
+      pent(0,0,r*.38,-1.5708);
+      ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.clip();
+      for(let k=0;k<5;k++){const an=-1.5708+k*1.2566;ctx.beginPath();ctx.moveTo(Math.cos(an)*r*.38,Math.sin(an)*r*.38);ctx.lineTo(Math.cos(an)*r*.72,Math.sin(an)*r*.72);ctx.stroke();pent(Math.cos(an)*r*.98,Math.sin(an)*r*.98,r*.3,an+.3141)}
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(2.2,(now-last)/16.67);last=now;
+    ctx.clearRect(0,0,W,H);fctx.clearRect(0,0,W,H);
+    // cursor trail + glow + ring (top canvas)
+    for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.a-=.045*dt;if(p.a<=0){trail.splice(i,1);continue}
+      const g=fctx.createRadialGradient(p.x,p.y,0,p.x,p.y,16*p.a+4);g.addColorStop(0,`rgba(94,234,212,${.45*p.a})`);g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(p.x,p.y,16*p.a+4,0,7);fctx.fill()}
+    if(m.on){const g=fctx.createRadialGradient(m.x,m.y,0,m.x,m.y,110);g.addColorStop(0,'rgba(45,212,191,.12)');g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(m.x,m.y,110,0,7);fctx.fill();
+      fctx.strokeStyle='rgba(94,234,212,.35)';fctx.lineWidth=1.2;fctx.beginPath();fctx.arc(m.x,m.y,14,0,7);fctx.stroke()}
+    for(let i=rings.length-1;i>=0;i--){const g=rings[i];g.r+=7*dt;g.a-=.02*dt;if(g.a<=0){rings.splice(i,1);continue}fctx.strokeStyle=`rgba(94,234,212,${g.a})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(g.x,g.y,g.r,0,7);fctx.stroke()}
+    // physics
+    for(const b of balls){
+      if(m.on){const dx=b.x-m.x,dy=b.y-m.y,d=Math.hypot(dx,dy)||1,R=b.r+130;
+        if(d<R){const f=(1-d/R)*1.1*dt;b.vx+=dx/d*f;b.vy+=dy/d*f;b.vr+=(dx>0?1:-1)*.0015*dt;b.sq=.86}}
+      const sp=Math.hypot(b.vx,b.vy);
+      if(sp>9){b.vx*=9/sp;b.vy*=9/sp}
+      const k=sp>b.base?.985:1.006;b.vx*=Math.pow(k,dt);b.vy*=Math.pow(k,dt);
+      b.vr*=Math.pow(.995,dt);if(Math.abs(b.vr)<.012)b.vr+=(b.vr>=0?1:-1)*.0004*dt;
+      b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt+b.vx*.004*dt;
+      if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);b.sq=.8}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);b.sq=.8}
+      if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy);b.sq=.8}if(b.y>H-b.r){b.y=H-b.r;b.vy=-Math.abs(b.vy);b.sq=.8}
+      b.sq+=(1-b.sq)*.12*dt;
+    }
+    // ball-ball bounce
+    for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],c=balls[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),min=a.r+c.r;
+      if(d>0&&d<min){const nx=dx/d,ny=dy/d,o=(min-d)/2;a.x-=nx*o;a.y-=ny*o;c.x+=nx*o;c.y+=ny*o;const rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;if(rv<0){a.vx+=nx*rv;a.vy+=ny*rv;c.vx-=nx*rv;c.vy-=ny*rv}}}
+    ctx.globalAlpha=.55;
+    for(const b of balls){ctx.save();ctx.translate(b.x,b.y);const sx=1+(1-b.sq)*.6;ctx.scale(sx,b.sq);ctx.translate(-b.x,-b.y);drawBall(b);ctx.restore()}
+    ctx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<!-- bg-anim:end -->
+<div class="wrap">
   <header>
     <h1>Pick <span>Board</span></h1>
     <div class="sub" id="sub"></div>
