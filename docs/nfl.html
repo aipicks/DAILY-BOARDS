@@ -153,9 +153,9 @@ addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/i
     ctx.clearRect(0,0,W,H);fctx.clearRect(0,0,W,H);
     // cursor trail + glow + ring (top canvas)
     for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.a-=.045*dt;if(p.a<=0){trail.splice(i,1);continue}
-      const g=fctx.createRadialGradient(p.x,p.y,0,p.x,p.y,16*p.a+4);g.addColorStop(0,`rgba(94,234,212,${.45*p.a})`);g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(p.x,p.y,16*p.a+4,0,7);fctx.fill()}
-    if(m.on){const g=fctx.createRadialGradient(m.x,m.y,0,m.x,m.y,110);g.addColorStop(0,'rgba(45,212,191,.12)');g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(m.x,m.y,110,0,7);fctx.fill();
-      fctx.strokeStyle='rgba(94,234,212,.35)';fctx.lineWidth=1.2;fctx.beginPath();fctx.arc(m.x,m.y,14,0,7);fctx.stroke()}
+      const g=fctx.createRadialGradient(p.x,p.y,0,p.x,p.y,7*p.a+2);g.addColorStop(0,`rgba(94,234,212,${.45*p.a})`);g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(p.x,p.y,7*p.a+2,0,7);fctx.fill()}
+    if(m.on){const g=fctx.createRadialGradient(m.x,m.y,0,m.x,m.y,36);g.addColorStop(0,'rgba(45,212,191,.12)');g.addColorStop(1,'rgba(45,212,191,0)');fctx.fillStyle=g;fctx.beginPath();fctx.arc(m.x,m.y,36,0,7);fctx.fill();
+      fctx.strokeStyle='rgba(94,234,212,.35)';fctx.lineWidth=1.2;fctx.beginPath();fctx.arc(m.x,m.y,6,0,7);fctx.stroke()}
     for(let i=rings.length-1;i>=0;i--){const g=rings[i];g.r+=7*dt;g.a-=.02*dt;if(g.a<=0){rings.splice(i,1);continue}fctx.strokeStyle=`rgba(94,234,212,${g.a})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(g.x,g.y,g.r,0,7);fctx.stroke()}
     // physics
     for(const b of balls){
