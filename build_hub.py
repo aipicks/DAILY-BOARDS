@@ -29,7 +29,23 @@ def page(sport):
         s = HEAD + "<style>body{margin:0}</style></head><body>\n" + s + "\n</body></html>"
     s = add_bg(s)
     (HUB / f"{sport}.html").write_text(s, encoding="utf-8")
+    if sport == "nba":
+        copy_model(HUB)
     print(f"hub/{sport}.html <- {SRC[sport].relative_to(ROOT)} ({len(s) // 1024} KB)")
+
+
+def copy_model(dest):
+    """Model Picks Discord images + text list (built by the NBA run) -> <dest>/model/ so they can be grabbed from the site."""
+    import shutil
+    src = ROOT / "nba-props-research-main/workspace/results/model"
+    if not src.exists():
+        return
+    out = dest / "model"; out.mkdir(exist_ok=True)
+    for f in out.glob("model_latest*"):
+        f.unlink()
+    for f in list(src.glob("model_latest*")) + sorted(src.glob("model_20*"))[-8:]:
+        shutil.copy(f, out / f.name)
+    print("model files ->", out.relative_to(ROOT))
 
 
 def site():
@@ -43,6 +59,7 @@ def site():
         src = HUB / f"{sp}.html"
         if src.exists():
             (d / f"{sp}.html").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    copy_model(d)
     print("docs/ refreshed")
 
 
