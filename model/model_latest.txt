@@ -1,10 +1,12 @@
 MODEL PICKS · NBA · Mon Dec 21
-1. Karl-Anthony Towns (NYK) Over 3.5 Assists -122 [FanDuel] 1.0u — edge 15% (model 70% vs 55%); L10 avg 4.1 (7/10 over), L5 3.4, 32.9 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride
-2. Anthony Black (ORL) Over 4.5 Assists +111 [DraftKings] 0.5u [LINEUP-WATCH] — edge 13% (model 60% vs 47%); L10 avg 4.8 (6/10 over), L5 4.8, 30.1 min L5; out: Paolo Banchero, Franz Wagner, Goga Bitadze; 100% of edge from Paolo Banchero, Franz Wagner out
-3. Jaden McDaniels (MIN) Over 9.5 Reb+Ast -104 [DraftKings] 0.5u [LINEUP-WATCH] — edge 13% (model 64% vs 51%); L10 avg 11.9 (6/10 over), L5 12.2, 37.2 min L5; out: Anthony Edwards, Donte DiVincenzo, Joan Beringer; 100% of edge from Anthony Edwards, Donte DiVincenzo out
-4. Jaylen Wells (MEM) Over 1.5 3PM -110 [DraftKings] 1.0u — edge 13% (model 65% vs 52%); L10 avg 1.5 (5/10 over), L5 1.2, 22.7 min L5
-5. Mikel Brown Jr. (BKN) Over 2.5 Rebounds +110 [BetMGM] 1.0u — edge 12% (model 60% vs 48%); L10 avg 2.9 (3/10 over), L5 3.8, 31.1 min L5
-6. Mikal Bridges (NYK) Over 3.5 Rebounds -104 [DraftKings] 0.5u [LINEUP-WATCH] — edge 12% (model 63% vs 51%); L10 avg 3.7 (5/10 over), L5 4.0, 35.7 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride; 88% of edge from Landry Shamet, Miles McBride out
-7. Naz Reid (CHA) Over 2.5 Assists +106 [DraftKings] 1.0u — edge 11% (model 60% vs 49%); L10 avg 2.6 (5/10 over), L5 3.2, 35.4 min L5; out: Kon Knueppel
-8. Donovan Clingan (POR) Over 1.5 Blocks -113 [DraftKings] 0.5u [LINEUP-WATCH] — edge 11% (model 64% vs 53%); L10 avg 2.0 (5/10 over), L5 1.2, 29.3 min L5; out: Damian Lillard, Shaedon Sharpe; 100% of edge from Shaedon Sharpe out
-9. Tre Jones (CHI) Over 4.5 Assists +111 [DraftKings] 0.5u [LINEUP-WATCH] — edge 10% (model 57% vs 47%); L10 avg 5.2 (6/10 over), L5 5.8, 19.9 min L5; out: Caleb Wilson, Jalen Smith; 100% of edge from Caleb Wilson out
+1. Stephon Castle (SAS) Over 7.5 Assists -102 [DraftKings] 0.5u [LINEUP-WATCH HIGH-EDGE] — edge 16% (model 67% vs 50%); L10 avg 8.1 (7/10 over), L5 9.4, 34.2 min L5; out: Victor Wembanyama, Devin Vassell, De'Aaron Fox; 100% of edge from Victor Wembanyama, Devin Vassell, De'Aaron Fox, Keldon Johnson out
+2. Donovan Clingan (POR) Over 1.5 Blocks -118 [FanDuel] 0.5u [LINEUP-WATCH] — edge 15% (model 69% vs 54%); L10 avg 2.0 (5/10 over), L5 1.2, 29.3 min L5; out: Damian Lillard, Shaedon Sharpe; 100% of edge from Shaedon Sharpe out
+3. Mikal Bridges (NYK) Over 3.5 Rebounds +105 [BetMGM] 0.5u [LINEUP-WATCH] — edge 14% (model 63% vs 49%); L10 avg 3.7 (5/10 over), L5 4.0, 35.7 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride; 70% of edge from Landry Shamet, Miles McBride out
+4. Darius Acuff (SAC) Over 6.5 Assists +101 [DraftKings] 0.5u [LINEUP-WATCH] — edge 14% (model 64% vs 50%); L10 avg 7.3 (6/10 over), L5 8.6, 36.8 min L5; out: Keegan Murray; 100% of edge from Keegan Murray out
+5. Jaylen Wells (MEM) Over 1.5 3PM -111 [FanDuel] 1.0u — edge 14% (model 67% vs 53%); L10 avg 1.5 (5/10 over), L5 1.2, 22.7 min L5; out: Ty Jerome
+6. Jake LaRavia (LAL) Over 1.5 Assists -112 [DraftKings] 1.0u — edge 12% (model 65% vs 53%); L10 avg 2.1 (7/10 over), L5 2.8, 30.5 min L5
+7. Josh Hart (NYK) Over 1.5 3PM +107 [DraftKings] 0.5u [LINEUP-WATCH] — edge 12% (model 60% vs 48%); L10 avg 1.7 (3/10 over), L5 1.4, 30.7 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride; 100% of edge from Landry Shamet out
+8. Luka Dončić (LAL) Over 0.5 Blocks +145 [DraftKings] 0.5u — edge 11% (model 52% vs 41%); L10 avg 0.3 (2/10 over), L5 0.2, 36.7 min L5
+9. Tobias Harris (SAS) Over 5.5 Rebounds -118 [DraftKings] 0.5u [LINEUP-WATCH] — edge 11% (model 65% vs 54%); L10 avg 6.6 (6/10 over), L5 6.4, 21.6 min L5; out: Victor Wembanyama, Devin Vassell, De'Aaron Fox; 100% of edge from Victor Wembanyama, Devin Vassell, De'Aaron Fox, Keldon Johnson out
+10. Kris Dunn (DEN) Over 2.5 Rebounds +123 [DraftKings] 1.0u — edge 11% (model 56% vs 45%); L10 avg 3.6 (5/10 over), L5 2.4, 16.1 min L5; out: Trevon Brazile
+11. Brook Lopez (LAC) Over 11.5 Points -114 [DraftKings] 0.5u [LINEUP-WATCH] — edge 10% (model 64% vs 53%); L10 avg 10.8 (4/10 over), L5 8.8, 23.5 min L5; out: Darius Garland, Bradley Beal, Jordan Miller; 100% of edge from Darius Garland, Bradley Beal, Jordan Miller out
