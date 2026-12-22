@@ -1,12 +1,2 @@
-MODEL PICKS · NBA · Mon Dec 21
-1. Stephon Castle (SAS) Over 7.5 Assists -102 [DraftKings] 0.5u [LINEUP-WATCH HIGH-EDGE] — edge 16% (model 67% vs 50%); L10 avg 8.1 (7/10 over), L5 9.4, 34.2 min L5; out: Victor Wembanyama, Devin Vassell, De'Aaron Fox; 100% of edge from Victor Wembanyama, Devin Vassell, De'Aaron Fox, Keldon Johnson out
-2. Donovan Clingan (POR) Over 1.5 Blocks -118 [FanDuel] 0.5u [LINEUP-WATCH] — edge 15% (model 69% vs 54%); L10 avg 2.0 (5/10 over), L5 1.2, 29.3 min L5; out: Damian Lillard, Shaedon Sharpe; 100% of edge from Shaedon Sharpe out
-3. Mikal Bridges (NYK) Over 3.5 Rebounds +105 [BetMGM] 0.5u [LINEUP-WATCH] — edge 14% (model 63% vs 49%); L10 avg 3.7 (5/10 over), L5 4.0, 35.7 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride; 70% of edge from Landry Shamet, Miles McBride out
-4. Darius Acuff (SAC) Over 6.5 Assists +101 [DraftKings] 0.5u [LINEUP-WATCH] — edge 14% (model 64% vs 50%); L10 avg 7.3 (6/10 over), L5 8.6, 36.8 min L5; out: Keegan Murray; 100% of edge from Keegan Murray out
-5. Jaylen Wells (MEM) Over 1.5 3PM -111 [FanDuel] 1.0u — edge 14% (model 67% vs 53%); L10 avg 1.5 (5/10 over), L5 1.2, 22.7 min L5; out: Ty Jerome
-6. Jake LaRavia (LAL) Over 1.5 Assists -112 [DraftKings] 1.0u — edge 12% (model 65% vs 53%); L10 avg 2.1 (7/10 over), L5 2.8, 30.5 min L5
-7. Josh Hart (NYK) Over 1.5 3PM +107 [DraftKings] 0.5u [LINEUP-WATCH] — edge 12% (model 60% vs 48%); L10 avg 1.7 (3/10 over), L5 1.4, 30.7 min L5; out: Jalen Brunson, Landry Shamet, Miles McBride; 100% of edge from Landry Shamet out
-8. Luka Dončić (LAL) Over 0.5 Blocks +145 [DraftKings] 0.5u — edge 11% (model 52% vs 41%); L10 avg 0.3 (2/10 over), L5 0.2, 36.7 min L5
-9. Tobias Harris (SAS) Over 5.5 Rebounds -118 [DraftKings] 0.5u [LINEUP-WATCH] — edge 11% (model 65% vs 54%); L10 avg 6.6 (6/10 over), L5 6.4, 21.6 min L5; out: Victor Wembanyama, Devin Vassell, De'Aaron Fox; 100% of edge from Victor Wembanyama, Devin Vassell, De'Aaron Fox, Keldon Johnson out
-10. Kris Dunn (DEN) Over 2.5 Rebounds +123 [DraftKings] 1.0u — edge 11% (model 56% vs 45%); L10 avg 3.6 (5/10 over), L5 2.4, 16.1 min L5; out: Trevon Brazile
-11. Brook Lopez (LAC) Over 11.5 Points -114 [DraftKings] 0.5u [LINEUP-WATCH] — edge 10% (model 64% vs 53%); L10 avg 10.8 (4/10 over), L5 8.8, 23.5 min L5; out: Darius Garland, Bradley Beal, Jordan Miller; 100% of edge from Darius Garland, Bradley Beal, Jordan Miller out
+MODEL PICKS · NBA · Tue Dec 22
+No model picks today
