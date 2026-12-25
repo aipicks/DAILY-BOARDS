@@ -1,9 +1,2 @@
-MODEL PICKS · NBA · Wed Dec 23
-1. Christian Anderson (CHA) Over 1.5 3PM +130 [FanDuel] 0.5u — edge 14% (model 57% vs 43%); L10 avg 1.8 (5/10 over), L5 2.8, 18.5 min L5; out: Kon Knueppel, Moussa Diabaté
-2. Saddiq Bey (NOP) Over 3.5 Rebounds +117 [DraftKings] 1.0u — edge 14% (model 60% vs 46%); L10 avg 3.5 (4/10 over), L5 3.4, 22.6 min L5; out: Julian Reese
-3. Mikal Bridges (NYK) Over 3.5 Assists +109 [DraftKings] 0.5u [LINEUP-WATCH] — edge 13% (model 61% vs 48%); L10 avg 4.3 (6/10 over), L5 3.8, 36.3 min L5; out: Landry Shamet, Miles McBride; 96% of edge from Landry Shamet, Miles McBride out
-4. Evan Mobley (CLE) Over 1.5 3PM +137 [DraftKings] 0.5u — edge 13% (model 55% vs 42%); L10 avg 1.5 (5/10 over), L5 2.2, 34.2 min L5
-5. Anthony Davis (WAS) Over 10.5 Rebounds -125 [BetMGM] 1.0u — edge 12% (model 68% vs 56%); L10 avg 13.5 (8/10 over), L5 13.6, 34.4 min L5
-6. Aaron Nesmith (IND) Over 2.5 Assists +132 [FanDuel] 0.5u [LINEUP-WATCH] — edge 11% (model 55% vs 43%); L10 avg 2.9 (6/10 over), L5 2.6, 31.0 min L5; out: Tyrese Haliburton, Quenton Jackson, Ben Sheppard; 100% of edge from Tyrese Haliburton, Quenton Jackson, Ben Sheppard out
-7. Devin Vassell (SAS) Over 10.5 Points -120 [BetMGM] 0.5u [LINEUP-WATCH] — edge 11% (model 65% vs 55%); L10 avg 13.5 (7/10 over), L5 14.0, 33.4 min L5; out: De'Aaron Fox, Keldon Johnson; 98% of edge from De'Aaron Fox, Keldon Johnson out
-8. Cameron Boozer (MEM) Over 13.5 Points -112 [FanDuel] 0.5u [LINEUP-WATCH] — edge 10% (model 63% vs 53%); L10 avg 15.4 (5/10 over), L5 17.8, 26.7 min L5; out: Ty Jerome; 100% of edge from Ty Jerome out
+MODEL PICKS · NBA · Fri Dec 25
+No model picks today
