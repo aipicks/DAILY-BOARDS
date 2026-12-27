@@ -1,6 +1,11 @@
-MODEL PICKS · NBA · Sat Dec 26
-1. Saddiq Bey (NOP) Over 10.5 Points -112 [DraftKings] 1.0u — edge 13% (model 66% vs 53%); L10 avg 11.8 (6/10 over), L5 13.6, 24.3 min L5; out: Julian Reese
-2. Kelly Oubre Jr. (IND) Over 1.5 3PM +102 [FanDuel] 1.0u — edge 12% (model 61% vs 50%); L10 avg 2.3 (5/10 over), L5 2.2, 27.1 min L5; out: Tyrese Haliburton, Quenton Jackson, Ben Sheppard
-3. Danny Wolf (BKN) Over 1.5 3PM +124 [FanDuel] 0.5u [LINEUP-WATCH] — edge 11% (model 56% vs 45%); L10 avg 2.3 (6/10 over), L5 1.4, 24.1 min L5; out: Nolan Traore, Ben Saraf, Drake Powell; 100% of edge from Nolan Traore, Drake Powell out
-4. RJ Barrett (TOR) Over 3.5 Assists -112 [FanDuel] 0.5u [LINEUP-WATCH] — edge 11% (model 64% vs 53%); L10 avg 4.2 (6/10 over), L5 3.6, 33.7 min L5; out: Scottie Barnes, Kawhi Leonard; 100% of edge from Scottie Barnes out
-5. Sidy Cissoko (POR) Over 5.5 Points -117 [DraftKings] 1.0u — edge 11% (model 65% vs 54%); L10 avg 5.6 (4/10 over), L5 6.2, 23.4 min L5; out: Damian Lillard, Shaedon Sharpe
+MODEL PICKS · NBA · Sun Dec 27
+1. Rudy Gobert (MIN) Over 2.5 Assists +127 [DraftKings] 0.5u [LINEUP-WATCH HIGH-EDGE] — edge 19% (model 63% vs 44%); L10 avg 3.2 (6/10 over), L5 3.6, 33.2 min L5; out: Anthony Edwards, Terrence Shannon Jr, Bones Hyland; 100% of edge from Anthony Edwards, Bones Hyland, Donte DiVincenzo, Joan Beringer, Jaylen Clark out
+2. Donovan Mitchell (CLE) Over 2.5 3PM +114 [DraftKings] 1.0u — edge 14% (model 60% vs 47%); L10 avg 3.0 (4/10 over), L5 2.8, 35.1 min L5; out: Jaylon Tyson
+3. Cameron Boozer (MEM) Over 3.5 Assists +102 [FanDuel] 1.0u — edge 14% (model 63% vs 50%); L10 avg 4.7 (7/10 over), L5 3.8, 23.3 min L5
+4. Kevin Durant (HOU) Over 3.5 Assists -104 [FanDuel] 1.0u — edge 13% (model 64% vs 51%); L10 avg 4.0 (3/10 over), L5 2.8, 32.1 min L5
+5. AJ Dybantsa (WAS) Over 3.5 Assists +105 [DraftKings] 1.0u — edge 12% (model 61% vs 49%); L10 avg 3.5 (6/10 over), L5 4.4, 34.9 min L5; out: Kyshawn George, Jamir Watkins, Justin Champagnie
+6. Ryan Rollins (MIL) Over 4.5 Assists -118 [FanDuel] 0.5u [LINEUP-WATCH] — edge 12% (model 66% vs 54%); L10 avg 4.6 (6/10 over), L5 5.4, 31.0 min L5; out: Kyle Kuzma, Jaime Jaquez Jr., Myles Turner; 100% of edge from Jaime Jaquez Jr. out
+7. Jaren Jackson Jr. (UTA) Over 4.5 Rebounds +136 [FanDuel] 0.5u [LINEUP-WATCH] — edge 12% (model 54% vs 42%); L10 avg 4.3 (4/10 over), L5 3.8, 18.9 min L5; out: Darryn Peterson, Jusuf Nurkić, Josh Green; 57% of edge from Jusuf Nurkić out
+8. Brandon Miller (CHA) Over 3.5 Assists -112 [DraftKings] 0.5u [LINEUP-WATCH] — edge 11% (model 64% vs 53%); L10 avg 3.7 (5/10 over), L5 4.2, 32.2 min L5; out: Naz Reid, Coby White, Kon Knueppel; 93% of edge from Kon Knueppel, Moussa Diabaté out
+9. Brook Lopez (LAC) Over 4.5 Rebounds +134 [FanDuel] 0.5u — edge 11% (model 54% vs 43%); L10 avg 4.4 (4/10 over), L5 3.8, 22.1 min L5
+10. LeBron James (PHI) Over 1.5 3PM -110 [BetMGM] 1.0u — edge 10% (model 63% vs 52%); L10 avg 3.0 (9/10 over), L5 3.0, 33.2 min L5
