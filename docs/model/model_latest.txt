@@ -1,3 +1,6 @@
-MODEL PICKS · NBA · Wed Dec 30
-1. Jeremiah Fears (NOP) Over 8.5 Reb+Ast +102 [FanDuel] 1.0u — edge 14% (model 63% vs 50%); L10 avg 8.4 (6/10 over), L5 8.6, 34.6 min L5; out: Julian Reese
-2. Jordan Goodwin (PHX) Over 2.5 Assists +142 [DraftKings] 0.5u — edge 14% (model 55% vs 41%); L10 avg 2.4 (3/10 over), L5 2.2, 23.5 min L5; out: Dillon Brooks, Mark Williams
+MODEL PICKS · NBA · Thu Dec 31
+1. CJ McCollum (ATL) Over 5.5 Reb+Ast +105 [DraftKings] 0.5u [LINEUP-WATCH] — edge 15% (model 63% vs 49%); L10 avg 8.4 (7/10 over), L5 6.2, 25.0 min L5; out: Jalen Johnson, Aaron Wiggins; 71% of edge from Jalen Johnson out
+2. Trey Lyles (MIN) Over 6.5 Reb+Ast -120 [DraftKings] 0.5u [LINEUP-WATCH] — edge 13% (model 67% vs 55%); L10 avg 7.4 (6/10 over), L5 7.8, 23.2 min L5; out: Anthony Edwards, Jonathan Kuminga, Terrence Shannon Jr; 100% of edge from Anthony Edwards, Terrence Shannon Jr, Bones Hyland, Joan Beringer, Jaylen Clark out
+3. Sam Merrill (CLE) Over 2.5 Assists +132 [DraftKings] 0.5u [LINEUP-WATCH] — edge 12% (model 55% vs 43%); L10 avg 2.6 (4/10 over), L5 2.8, 29.3 min L5; out: Jaylon Tyson; 60% of edge from Jaylon Tyson out
+4. Karl-Anthony Towns (NYK) Over 3.5 Assists -107 [DraftKings] 1.0u — edge 11% (model 63% vs 52%); L10 avg 4.0 (6/10 over), L5 4.6, 36.4 min L5
+5. Naz Reid (CHA) Over 10.5 Reb+Ast -125 [BetMGM] 0.5u [LINEUP-WATCH] — edge 11% (model 66% vs 56%); L10 avg 13.1 (8/10 over), L5 14.2, 36.1 min L5; out: Coby White, Kon Knueppel; 77% of edge from Kon Knueppel out
