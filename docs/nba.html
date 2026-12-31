@@ -1084,7 +1084,7 @@ function gsStatPanel(p, s) {
   return `<div class="splog"><div class="splh">${title}${lt}</div><div class="tw"><table class="spl2"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${body.join("")}${avg}</tbody></table></div></div>`;
 }
 const GSPER = {q1: "1st quarter", q2: "2nd quarter", h1: "Entire first half", q3: "3rd quarter", q4: "4th quarter", h2: "Entire second half (no OT)"};
-const GSPC = ["MIN", "PTS", "FGA", "FG3M", "FG3A", "FTA", "AST", "REB", "RA", "PRA", "STL", "BLK"];
+const GSPC = ["MIN", "PTS", "FGM", "FGA", "FG3M", "FG3A", "FTM", "FTA", "AST", "REB", "RA", "PRA", "STL", "BLK"];
 const GLB = ["MIN", "PTS", "REB", "AST", "FG3M", "FG3A", "STL", "BLK", "FTA", "FGA", "FGM", "FTM"];
 const GLQ = {q1: [0], q2: [1], h1: [0, 1], q3: [2], q4: [3], h2: [2, 3]};
 // one game's line for a part of the game; null when that game has no quarter box score
@@ -1111,7 +1111,7 @@ function gsAgg(p, per, n) {
 function perLog(p, per, n) {
   const a = glGames(p, per, n), av = gsAgg(p, per, n), full = per === "full";
   if (!a.length) return `<div class="splog"><div class="splh">No games for this part of the game.</div></div>`;
-  const cols = GSPC.concat(["FGM", "FTM"]), lab = c => SPLAB[c] || c;
+  const cols = GSPC, lab = c => SPLAB[c] || c;
   const num = v => v == null ? "-" : v.toFixed(1);
   return `<div class="splog"><div class="splh">${SPV[per]}: last ${a.length} game${a.length === 1 ? "" : "s"}, newest first</div><div class="tw"><table class="spl2"><thead><tr><th>Game</th><th>Result</th>${cols.map(c => `<th>${lab(c)}</th>`).join("")}${full ? "<th>Potential AST</th><th>Reb chances</th>" : ""}</tr></thead><tbody>${a.map(({x, s}) => {
     const m = x[2], big = m != null && m <= -25;
@@ -1133,7 +1133,7 @@ function gsPeriodTable(g, tab, opp, per, q, st, by, n) {
   return `<div class="gsteam"><div class="gsth"><b>${tab}</b> <span>vs ${opp} · ${SPV[per]} per-game averages${n ? ", last " + n + " games" : ", season"}</span></div><div class="tw"><table class="tt gs"><thead><tr><th>Player</th>${head}</tr></thead><tbody>${ps.map(({p, s}) => {
     const k = g.game + "|" + p.name, ns = s ? s.n : 0;
     const pot = s ? s.POT : null, rch = s ? s.RCH : null;
-    const open = gsOpen[k] ? `<tr><td colspan="${GSPC.length + 1 + extra}" class="gsopen">${SP[p.id] ? perLog(SP[p.id], per, n) + gsRot(p) : gsRot(p)}</td></tr>` : "";
+    const open = gsOpen[k] ? `<tr><td colspan="${GSPC.length + 1 + extra}" class="gsopen">${SP[p.id] ? spLog(SP[p.id]) + perLog(SP[p.id], per, n) : gsRot(p)}</td></tr>` : "";
     return `<tr class="gsrow" data-k="${esc(k)}"><td class="gsn">${gsOpen[k] ? "▾" : "▸"} ${esc(p.name)}<small>${p.mpg != null ? p.mpg + " mpg" : ""}${ns ? " · n=" + ns : ""}</small></td>${GSPC.map(c => cell(s, c, SP[p.id] ? SP[p.id].pos : null, [p.name, tab])).join("")}${full ? `<td class="gsc"><div class="gsl">${pot == null ? "-" : pot.toFixed(1)}</div></td><td class="gsc"><div class="gsl">${rch == null ? "-" : rch.toFixed(1)}</div></td>` : ""}</tr>${open}`;
   }).join("") || `<tr><td colspan="12">No players.</td></tr>`}</tbody></table></div></div>`;
 }
@@ -1174,8 +1174,8 @@ function renderGsh() {
 }
 
 const SPV = {full: "Full game", q1: "1st quarter", q2: "2nd quarter", h1: "Entire first half", q3: "3rd quarter", q4: "4th quarter", h2: "Entire second half (no OT)"};
-const SPCOLS = ["MIN", "PTS", "FG3M", "FG3A", "AST", "REB", "RA", "PRA", "BLK", "STL", "FTA", "FGA"];
-const SPLAB = {MIN: "MIN", PTS: "PTS", FG3M: "3PM", FG3A: "3PA", AST: "AST", REB: "REB", RA: "R+A", PRA: "PRA", BLK: "BLK", STL: "STL", FTA: "FTA", FGA: "FGA"};
+const SPCOLS = ["MIN", "PTS", "FGM", "FGA", "FG3M", "FG3A", "FTM", "FTA", "AST", "REB", "RA", "PRA", "BLK", "STL"];
+const SPLAB = {MIN: "MIN", PTS: "PTS", FG3M: "3PM", FG3A: "3PA", AST: "AST", REB: "REB", RA: "R+A", PRA: "PRA", BLK: "BLK", STL: "STL", FTA: "FTA", FGA: "FGA", FGM: "FGM", FTM: "FTM"};
 let spSort = {k: "MIN", d: -1}, spOpen = {};
 function spLog(p) {
   const f = (a, b) => a == null ? "-" : `<b>${a}</b>/${b}`;
@@ -1212,7 +1212,7 @@ function renderSpl() {
     const th = cols.map(c => `<th data-k="${c}" class="${c === k ? "on" : ""}">${lab(c)}${c === k ? (spSort.d < 0 ? " ▼" : " ▲") : ""}</th>`).join("");
     $("splist").innerHTML = `<div class="count">${ps.length} players, ${SPV[v]}, ${ln ? "last " + ln + " games" : "season"}</div><div class="tw"><table class="tt sp"><thead><tr><th>Player</th><th>Team</th><th>n</th>${th}</tr></thead><tbody>${ps.map(p => {
       const s = AG.get(p.id), open = spOpen[p.id];
-      return `<tr class="szrow" data-id="${p.id}"><td>${open ? "▾" : "▸"} ${esc(p.name)}</td><td>${p.team}</td><td>${s.n}</td>${cols.map(c => `<td class="${c === "FTA" && v === "q4" ? "spftq" : ""}">${s[c] == null ? "-" : s[c].toFixed(c === "MIN" || c === "POT" || c === "RCH" ? 1 : 2)}</td>`).join("")}</tr>${open ? `<tr><td colspan="${cols.length + 3}" class="spopen">${perLog(p, v, ln) + gsRot(p)}</td></tr>` : ""}`;
+      return `<tr class="szrow" data-id="${p.id}"><td>${open ? "▾" : "▸"} ${esc(p.name)}</td><td>${p.team}</td><td>${s.n}</td>${cols.map(c => `<td class="${c === "FTA" && v === "q4" ? "spftq" : ""}">${s[c] == null ? "-" : s[c].toFixed(c === "MIN" || c === "POT" || c === "RCH" ? 1 : 2)}</td>`).join("")}</tr>${open ? `<tr><td colspan="${cols.length + 3}" class="spopen">${spLog(p) + perLog(p, v, ln)}</td></tr>` : ""}`;
     }).join("")}</tbody></table></div>`;
     document.querySelectorAll("#splist th[data-k]").forEach(h => h.onclick = () => { spSort = {k: h.dataset.k, d: spSort.k === h.dataset.k ? -spSort.d : -1}; upd(); });
     document.querySelectorAll("#splist tr.szrow").forEach(r => r.onclick = () => { spOpen[r.dataset.id] = !spOpen[r.dataset.id]; upd(); });
