@@ -1179,12 +1179,12 @@ const SPLAB = {MIN: "MIN", PTS: "PTS", FG3M: "3PM", FG3A: "3PA", AST: "AST", REB
 let spSort = {k: "MIN", d: -1}, spOpen = {};
 function spLog(p) {
   const f = (a, b) => a == null ? "-" : `<b>${a}</b>/${b}`;
-  return `<div class="splog"><div class="splh">Last ${p.log.length} games: minutes, result, and threes (made / attempted) in the second half and the fourth quarter</div>
+  return gsRot(p) + `<div class="splog"><div class="splh">Last ${p.log.length} games: minutes, result, and threes (made / attempted) in the second half and the fourth quarter</div>
   <div class="tw"><table class="spl2"><thead><tr><th>Game</th><th>Min</th><th>Result</th><th class="gp">2H 3PM/3PA</th><th class="gp">2H FGM/FGA</th><th class="gp">2H pts</th><th class="g4">Q4 min</th><th class="g4">Q4 pts</th><th class="g4">Q4 FGM/FGA</th><th class="g4">Q4 FTM/FTA</th><th class="g4">Q4 3PM/3PA</th><th class="g4">Q4 reb</th><th class="g4">Q4 ast</th></tr></thead><tbody>${p.log.map(l => {
     const m = l.m, big = m != null && m <= -25;
     return `<tr class="${big ? "blow" : ""}"><td class="gm">${esc(l.opp)} <small>${l.d}</small></td><td>${l.min}</td><td>${m == null ? "-" : `<span class="${m > 0 ? "good" : "bad"}">${m > 0 ? "W" : "L"} ${Math.abs(m)}</span>${big ? " <em>blowout</em>" : ""}`}</td>
       <td class="gp">${f(l.h23, l.h23a)}</td><td class="gp">${f(l.h2fg, l.h2fga)}</td><td class="gp">${l.h2p ?? "-"}</td><td class="g4">${l.q4m ?? "-"}</td><td class="g4">${l.q4p ?? "-"}</td><td class="g4">${f(l.q4fg, l.q4fga)}</td><td class="g4">${f(l.q4ft, l.q4f)}</td><td class="g4">${f(l.q43, l.q43a)}</td><td class="g4">${l.q4r ?? "-"}</td><td class="g4">${l.q4a ?? "-"}</td></tr>`;
-  }).join("")}</tbody></table></div></div>` + gsRot(p);
+  }).join("")}</tbody></table></div></div>`;
 }
 function renderSpl() {
   gsDropDone();

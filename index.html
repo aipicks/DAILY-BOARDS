@@ -79,7 +79,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px "Inter
   if (!SPORTS.includes(cur)) cur = "nba";
   function show(s) {
     cur = s;
-    if (!made[s]) { const f = document.createElement("iframe"); f.src = s + ".html"; f.title = s.toUpperCase() + " board"; f.loading = "eager"; frames.appendChild(f); made[s] = f; }
+    if (!made[s]) { const f = document.createElement("iframe"); f.src = s + ".html" + (location.hostname.endsWith("github.io") ? "?v=" + Date.now() : ""); f.title = s.toUpperCase() + " board"; f.loading = "eager"; frames.appendChild(f); made[s] = f; }
     SPORTS.forEach(k => { if (made[k]) made[k].hidden = k !== s; });
     document.querySelectorAll(".sports button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
     try { localStorage.setItem("hub_sport", s); } catch (e) {}
